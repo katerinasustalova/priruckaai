@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodická příručka efektivního promptování v planimetrii</title>
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --code-bg: #f1f5f9;
+            --success: #16a34a;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h1 {
+            color: #0f172a;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.35rem;
+        }
+
+        .when-to-use {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 10px 14px;
+            border-radius: 4px;
+        }
+
+        .template-box {
+            background: var(--code-bg);
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: inherit;
+            font-size: 0.98rem;
+            white-space: pre-wrap;
+            margin-bottom: 14px;
+            color: #0f172a;
+        }
+
+        .copy-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.98);
+        }
+
+        .copy-btn.copied {
+            background-color: var(--success);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 32px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Metodická příručka efektivního promptování v planimetrii</h1>
+        <p>Klikněte na tlačítko <strong>Kopírovat šablonu</strong>, vložte text do chatu s AI a doplňte údaje v hranatých závorkách <strong>[...]</strong>.</p>
+    </header>
+
+    <!-- Šablona A -->
+    <section class="card">
+        <h2>Šablona A – Rozbor a postup</h2>
+        <div class="when-to-use">
+            <strong>Kdy použít:</strong> Jako první krok u nové konstrukční úlohy, když potřebujete jasný a srozumitelný návod k rýsování bez zbytečných odborných složitostí.
+        </div>
+        <div class="template-box" id="sablona-a">Pomoz mi vyřešit následující konstrukční úlohu z planimetrie pro střední školu. Piš krátké a jasné instrukce. Pokud budeš něco vysvětlovat, nepoužívej složitý vysokoškolský styl, piš srozumitelně a lidsky. Negeneruj žádný obrázek ani náčrt.
+
+Zadání úlohy: Sestroj [TYP ÚTVARU], je-li dáno: [ZADANÉ PRVKY].
+
+Svou odpověď rozděl do těchto čtyř částí:
+1. Stručný rozbor: Jaké geometrické vlastnosti nebo množiny bodů využijeme a proč (vysvětli na 3–4 větách).
+2. Návod pro můj vlastní náčrt: Popiš mi stručně, co si mám nakreslit od ruky, abych si situaci představil.
+3. Postup konstrukce krok za krokem: V krátkých a jasných bodech popiš kroky rýsování.
+4. Počet řešení: Napiš, kolik existuje řešení v rovině a proč.</div>
+        <button class="copy-btn" onclick="copyText('sablona-a', this)">Kopírovat šablonu A</button>
+    </section>
+
+    <!-- Šablona B -->
+    <section class="card">
+        <h2>Šablona B – Dekompozice</h2>
+        <div class="when-to-use">
+            <strong>Kdy použít:</strong> Pokud nerozumíte pojmům v zadání (např. vlastnosti těžiště či kružnice vepsané) nebo se v delším textu ztrácíte.
+        </div>
+        <div class="template-box" id="sablona-b">Budu řešit konstrukční úlohu: [CELÉ ZADÁNÍ]. Chci, abys fungoval jako trpělivý učitel. Nevypisuj mi hned celé řešení najednou a negeneruj obrázek. Místo toho postupuj takto:
+- Nejprve mi jednou větou vysvětli klíčové pojmy ze zadání: [POJMY, KTERÝM NEROZUMÍM].
+- Pak mi řekni pouze první krok, co mám narýsovat, a zeptej se mě, jestli ho mám hotový.
+- Až ti odpovím, napiš mi další jeden krok a vysvětli, proč ho děláme.
+- Takto pokračuj, dokud úlohu nedokončíme.</div>
+        <button class="copy-btn" onclick="copyText('sablona-b', this)">Kopírovat šablonu B</button>
+    </section>
+
+    <!-- Šablona C -->
+    <section class="card">
+        <h2>Šablona C – Záchranná kotva</h2>
+        <div class="when-to-use">
+            <strong>Kdy použít:</strong> Když při rýsování narazíte na problém (např. kružnice se neprotínají) nebo máte pocit, že se AI v konverzaci zmátla.
+        </div>
+        <div class="template-box" id="sablona-c">Zastavme se a vraťme se k původnímu zadání úlohy: [CELÉ ZADÁNÍ]. V předchozím kroku jsem podle tvého návodu udělal: [STRUČNÝ POPIS POSLEDNÍHO KROKU].
+
+Zkontroluj prosím tento konkrétní krok a ověř, zda odpovídá původním hodnotám ze zadání. Nepiš celý postup znovu od začátku – najdi pouze chybu v tomto kroku a vysvětli mi, jak ji opravit na papíře.</div>
+        <button class="copy-btn" onclick="copyText('sablona-c', this)">Kopírovat šablonu C</button>
+    </section>
+
+    <!-- Anti-patterny -->
+    <section class="card">
+        <h2>Čemu se vyvarovat (Anti-patterny)</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Anti-pattern</th>
+                        <th>Proč nefunguje</th>
+                        <th>Doporučení</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Fotka zadání a pokyn „vyřeš“</td>
+                        <td>Vágní zadání bez určení úrovně vede k nevhodnému stylu výkladu nebo k opomenutí podmínek.</td>
+                        <td><strong>Šablona A</strong> – vyžádat si rozdělení na rozbor, postup rýsování a počet řešení.</td>
+                    </tr>
+                    <tr>
+                        <td>Pokyn „nakresli to“</td>
+                        <td>Modely selhávají v metrické přesnosti, ignorují důležité vztahy a halucinují.</td>
+                        <td><strong>Šablona A a B</strong> – nechat si poradit slovním popisem a postupovat krok po kroku.</td>
+                    </tr>
+                    <tr>
+                        <td>Přiřazení role odborníka: „chovej se jako profesor matematiky“</td>
+                        <td>Vede k nemoci formalismu.</td>
+                        <td><strong>Šablona A</strong> – explicitně požadovat úroveň SŠ a srozumitelné vysvětlení i krátký popis kroků.</td>
+                    </tr>
+                    <tr>
+                        <td>Přesvědčování „máš to špatně“ a pokyn „oprav to“</td>
+                        <td>Vyvolá kontextový drift (AI opraví detail, ale rozbije zbytek).</td>
+                        <td><strong>Šablona C</strong> – připomenout původní zadání, případně začít nový chat.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p>Příloha k diplomové práci: <em>Metodika efektivního promptování v planimetrii</em> (Bc. Kateřina Fojtíková, PřF OU, 2026)</p>
+    </footer>
+</div>
+
+<script>
+    function copyText(elementId, button) {
+        const text = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const originalText = button.innerText;
+            button.innerText = 'Zkopírováno!';
+            button.classList.add('copied');
+            setTimeout(() => {
+                button.innerText = originalText;
+                button.classList.remove('copied');
+            }, 2000);
+        }).catch(() => {
+            alert('Kopírování se nezdařilo, označte prosím text ručně.');
+        });
+    }
+</script>
+
+</body>
+</html>
